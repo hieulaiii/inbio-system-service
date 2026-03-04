@@ -20,7 +20,7 @@ async function openDoorInBio(inbioConfig, seconds = 5) {
   const secHex = seconds.toString(16).padStart(2, '0');
   const command = `C:${cmdId}:CONTROL DEVICE 01${doorHex}01${secHex}`;
 
-  commandQueue.unshift({
+  commandQueue.push({
     id: cmdId,
     command,
     timestamp: new Date(),
@@ -28,9 +28,6 @@ async function openDoorInBio(inbioConfig, seconds = 5) {
     ip: inbioConfig.ip,
     type: 'OPEN_DOOR'
   });
-
-  axios.get(`http://${inbioConfig.ip}:${inbioConfig.port || 80}/iclock/getrequest`)
-    .catch(() => {});
 
   console.log(`   🚪 Door ${door} opening (${inbioConfig.ip})`);
   return true;

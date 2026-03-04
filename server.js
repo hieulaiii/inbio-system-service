@@ -146,6 +146,7 @@ initScanners(GATES, async ({ gateKey, gateName, qrData, apikey, inbio }) => {
     else {
       if (!getCurrentLoginSession()) {
         console.log(`❌ [${gateName}] Chưa đăng nhập - bỏ qua`);
+        isProcessing = false;
         return;
       }
       
@@ -179,7 +180,7 @@ PushVersion=3.0.1
 Realtime=1
 RequestDelay=0.05000000
 
-TimeoutSec=5`);
+TimeoutSec=3`);
 });
 
 app.get('/iclock/ping', (req, res) => res.send('OK'));
@@ -266,7 +267,6 @@ app.listen(PORT, '0.0.0.0', () => {
   warmupTimer = setInterval(() => {
     if (hasCommands()) return;
     addKeepAliveCommand();
-    console.log('🔥 Keep-alive queued (idle)');
   }, 20000);
 });
 
